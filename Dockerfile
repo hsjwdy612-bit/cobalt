@@ -9,7 +9,7 @@ COPY . /app
 RUN corepack enable
 RUN apk add --no-cache python3 alpine-sdk git
 
-RUN git init -b main && git config user.email "build@localhost" && git config user.name "Docker Build" && git add -A && git commit -m "Build Cobalt container"
+RUN git init -b main && git config user.email "build@localhost" && git config user.name "Docker Build" && git commit --allow-empty -m "Build Cobalt container"
 
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --prod --frozen-lockfile
